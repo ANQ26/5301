@@ -105,6 +105,7 @@ class HandwritingSystem:
                 content_weight=1.0,
                 style_weight=100000.0,
                 style_transfer_strength=self.config.get('verification.style_transfer_strength', 0.7)
+            )
             self._modules['style_transfer'] = StyleTransfer(style_config)
             logger.info("Style transfer initialized")
         except Exception as e:
@@ -132,13 +133,15 @@ class HandwritingSystem:
             
             agg_config = AggregatorConfig(
                 aggregation_method=self.config.get('federated.aggregation_method', 'fedavg')
+            )
             aggregator = FederatedAggregator(agg_config)
             
             server_config = ServerConfig(
                 num_clients=self.config.get('federated.num_clients', 5),
                 num_rounds=self.config.get('federated.num_rounds', 10),
                 local_epochs=self.config.get('federated.local_epochs', 2),
-                client_selection_rate=self.config.get('federated.client_selection_rate', 1.0))
+                client_selection_rate=self.config.get('federated.client_selection_rate', 1.0)
+            )
             self._modules['federated_server'] = FederatedServer(
                 model=self._models.get('hybrid', self._models.get('cnn')),
                 aggregator=aggregator,
